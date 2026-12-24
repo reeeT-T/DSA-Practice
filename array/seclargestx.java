@@ -22,5 +22,6 @@ public class seclargestx {
             }
         }
         System.out.println("S. Largest = " + slar);
+        sc.close();
     }
 }

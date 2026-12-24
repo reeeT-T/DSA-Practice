@@ -20,5 +20,6 @@ public class largestx {
         }
 
         System.out.println("Largest = " + lar);
+        sc.close();
     }
 }
