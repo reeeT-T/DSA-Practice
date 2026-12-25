@@ -1,4 +1,4 @@
-package array.medium.n;
+package array.medium;
 
 import java.util.Scanner;
 
