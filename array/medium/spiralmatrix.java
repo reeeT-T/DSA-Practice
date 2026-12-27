@@ -1,8 +1,46 @@
 package array.medium;
 
-import java.util.Scanner;
+import java.util.*;
 
 public class spiralmatrix {
+
+    public List<Integer> Sol(int[][] matrix) {
+        if (matrix.length == 0 || matrix[0].length == 0) {
+            return new ArrayList<>();
+        }
+        List<Integer> order = new ArrayList<>();
+
+        int top = 0;
+        int bottom = matrix.length - 1;
+        int left = 0;
+        int right = matrix[0].length - 1;
+
+        while (top <= bottom && left <= right) {
+            for (int i = left; i <= right; i++) {
+                order.add(matrix[top][i]);
+            }
+            top++;
+            for (int i = top; i <= bottom; i++) {
+                order.add(matrix[i][right]);
+            }
+            right--;
+            if (top <= bottom) {
+                for (int i = right; i >= left; i--) {
+                    order.add(matrix[bottom][i]);
+                }
+                bottom--;
+            }
+            if (left <= right) {
+                for (int i = bottom; i >= top; i--) {
+                    order.add(matrix[i][left]);
+                }
+                left++;
+            }
+        }
+
+        return order;
+    }
+
     public static void main(String args[]) {
         Scanner sc = new Scanner(System.in);
         System.out.println("Enter rows and columns:");
@@ -45,6 +83,9 @@ public class spiralmatrix {
                 left++;
             }
         }
+        spiralmatrix obj = new spiralmatrix();
+        List<Integer> result = obj.Sol(matrix);
+        System.out.println(result);
         sc.close();
     }
 }
